@@ -4,13 +4,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Build only, or publish to the public npm registry
+        description: Build only, or stage for npm maintainer approval
         required: true
         default: dry-run
         type: choice
         options:
           - dry-run
-          - publish
+          - stage
 
 permissions: {}
 
@@ -49,8 +49,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  publish:
-    if: github.ref == 'refs/heads/master' && inputs.mode == 'publish'
+  stage:
+    if: github.ref == 'refs/heads/master' && inputs.mode == 'stage'
     needs: build
     runs-on: ubuntu-24.04
     permissions:
@@ -66,5 +66,5 @@ jobs:
           name: npm-release-tarballs
           path: release
       - run: |
-          npm publish release/ngx-resource-core-15.0.1.tgz --ignore-scripts --access public --tag latest
-          npm publish release/ngx-resource-handler-ngx-http-15.0.2.tgz --ignore-scripts --access public --tag latest
+          npm stage publish release/ngx-resource-core-15.0.1.tgz --ignore-scripts --access public --tag latest
+          npm stage publish release/ngx-resource-handler-ngx-http-15.0.2.tgz --ignore-scripts --access public --tag latest
