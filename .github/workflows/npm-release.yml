@@ -66,5 +66,9 @@ jobs:
           name: npm-release-tarballs
           path: release
       - run: |
-          npm stage publish ./release/ngx-resource-core-15.0.1.tgz --ignore-scripts --access public --tag latest
-          npm stage publish ./release/ngx-resource-handler-ngx-http-15.0.2.tgz --ignore-scripts --access public --tag latest
+          if [[ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" || -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]]; then
+            echo '::error::GitHub Actions did not provide OIDC credentials for this job.'
+            exit 1
+          fi
+          npm stage publish ./release/ngx-resource-core-15.0.1.tgz --ignore-scripts --access public --tag latest --loglevel=verbose
+          npm stage publish ./release/ngx-resource-handler-ngx-http-15.0.2.tgz --ignore-scripts --access public --tag latest --loglevel=verbose
